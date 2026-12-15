@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>ResearchPilot — Evidence-led research</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="ResearchPilot home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>ResearchPilot</span>
+        </a>
+        <span class="topbar-note">AI-assisted research, grounded in sources</span>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">YOUR RESEARCH STARTS HERE</p>
+        <h1>Turn a question into<br><span>a clearer picture.</span></h1>
+        <p class="intro">ResearchPilot searches the web, organizes evidence, and drafts a cited report for you to review.</p>
+
+        <form id="research-form" class="search-form">
+          <label for="query">What would you like to research?</label>
+          <div class="input-row">
+            <textarea id="query" name="query" rows="2" minlength="8" maxlength="1000"
+              placeholder="e.g. What are the latest approaches to reducing urban heat?" required></textarea>
+            <button id="submit-button" type="submit">
+              <span>Research</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="form-hint">Be specific for more useful findings. Research may take a little while.</p>
+        </form>
+      </section>
+
+      <section id="status" class="status" role="status" aria-live="polite" hidden></section>
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">RESEARCH BRIEF</p>
+            <h2 id="result-query"></h2>
+          </div>
+          <span id="verification-badge" class="badge"></span>
+        </div>
+        <div class="result-grid">
+          <article class="card plan-card">
+            <p class="card-label">SEARCH PLAN</p>
+            <ol id="plan-list"></ol>
+          </article>
+          <article class="card summary-card">
+            <p class="card-label">KEY FINDINGS</p>
+            <div id="summary" class="prose"></div>
+          </article>
+          <article class="card report-card">
+            <p class="card-label">REPORT</p>
+            <div id="report" class="prose"></div>
+          </article>
+          <article class="card verification-card">
+            <p class="card-label">SOURCE CHECK</p>
+            <p id="verification"></p>
+          </article>
+          <article class="card sources-card">
+            <p class="card-label">SOURCES <span id="source-count"></span></p>
+            <ol id="source-list"></ol>
+          </article>
+        </div>
+      </section>
+      <footer>Treat this report as a starting point. Check original sources before relying on important claims.</footer>
+    </main>
+  </body>
+</html>
